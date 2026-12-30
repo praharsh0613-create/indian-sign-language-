@@ -1,0 +1,13 @@
+numpy>=2.0
+pandas>=2.2
+pyarrow>=18
+scikit-learn>=1.5
+torch>=2.5
+# MediaPipe supplies the compatible OpenCV wheel and Holistic runtime.
+mediapipe>=0.10.35,<2.0
+matplotlib>=3.9
+tqdm>=4.66
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.20
+Pillow>=10.4

@@ -1,0 +1,19 @@
+{
+  "selected_by": "validation_macro_f1",
+  "selected_model": "transformer",
+  "test_metrics": {
+    "model": "transformer",
+    "best_epoch": 56,
+    "validation_macro_f1": 0.8788095238095238,
+    "validation_accuracy": 0.8823529411764706,
+    "train_accuracy_at_best": 0.9771689497716894,
+    "train_val_accuracy_gap": 0.09481600859521888,
+    "accuracy": 0.8602941176470589,
+    "macro_precision": 0.8873333333333333,
+    "macro_recall": 0.87,
+    "macro_f1": 0.8598571428571428,
+    "weighted_f1": 0.8508228291316526,
+    "training_seconds": 86.75960397720337,
+    "inference_ms_per_sample": 0.7057257352886047
+  }
+}

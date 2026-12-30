@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f3ed" />
+  <title>ISL Translator</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#live" aria-label="ISL Translator home">
+        <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+        <span><strong>isl translator</strong><small>INDIAN SIGN LANGUAGE · LOCAL DEMO</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="live" aria-label="Live translator" title="Live translator"><span class="nav-icon">◉</span><span>Live translator</span><kbd>01</kbd></button>
+        <button class="nav-item" data-view="upload" aria-label="Video translation" title="Video translation"><span class="nav-icon">↥</span><span>Video translation</span><kbd>02</kbd></button>
+        <button class="nav-item" data-view="library" aria-label="Sign library" title="Sign library"><span class="nav-icon">▦</span><span>Sign library</span><kbd>03</kbd></button>
+        <button class="nav-item" data-view="personal" aria-label="My signs" title="My signs"><span class="nav-icon">＋</span><span>My signs</span><kbd>05</kbd></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-footer"><span class="local-lock">⌑</span> Runs on this computer</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="crumb-current">Live translator</strong></div>
+        <div class="topbar-right"><span class="privacy-pill"><span>●</span> PRIVATE SESSION</span><span class="avatar">S</span></div>
+      </header>
+
+      <section class="view active" id="view-live">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> RECORD AND TRANSLATE</div><h1>Live sign workspace</h1><p class="subheading">Capture one sign at a time, review the prediction, and build a spoken sentence.</p></div><div class="model-chip"><span class="chip-orb">✳</span><span><small>RECOGNITION</small><strong>ISL sign model</strong></span></div></div>
+        <div class="live-layout">
+          <div class="camera-card">
+            <div class="card-topline"><span><span class="camera-led" id="camera-led"></span><span id="camera-state">CAMERA OFF</span></span><span class="camera-resolution">LIVE · LOCAL</span></div>
+            <div class="camera-stage" id="camera-stage">
+              <video id="camera-video" autoplay playsinline muted></video>
+              <div class="camera-placeholder" id="camera-placeholder"><div class="camera-art" aria-hidden="true">
+<svg viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="hand-fill" x1="70" y1="30" x2="185" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#baf68a" stop-opacity=".25"/><stop offset="1" stop-color="#82c95c" stop-opacity=".06"/></linearGradient></defs>
+<path d="M105 190 L100 170 Q94 155 81 143 L57 119 Q50 111 56 105 Q62 99 72 107 L91 121 L80 67 Q78 58 85 55 Q92 52 96 62 L109 100 L105 43 Q105 34 113 33 Q121 32 123 43 L129 94 L133 32 Q134 23 142 24 Q150 25 149 35 L148 95 L159 48 Q161 40 168 42 Q176 44 173 54 L166 112 Q181 104 187 113 Q193 122 181 135 L162 160 Q152 174 150 190 Z" fill="url(#hand-fill)" stroke="#b9f482" stroke-width="2" stroke-linejoin="round"/>
+<g stroke="#a6e77c" stroke-width="1.25" opacity=".8"><path d="M105 180 L124 142 L91 121 L85 59 M124 142 L109 100 L113 37 M124 142 L129 94 L142 28 M124 142 L148 95 L168 46 M124 142 L166 112 L185 119 M100 170 L124 142 L150 175 M91 121 L109 100 L129 94 L148 95 L166 112 M100 153 L124 142 L153 139"/></g>
+<g fill="#d3ffac" stroke="#203c30" stroke-width="1.4">
+<circle cx="105" cy="180" r="3.5"/><circle cx="124" cy="142" r="4.5"/><circle cx="91" cy="121" r="3.5"/><circle cx="58" cy="109" r="3.5"/><circle cx="85" cy="59" r="3.5"/><circle cx="109" cy="100" r="3.5"/><circle cx="113" cy="37" r="3.5"/><circle cx="129" cy="94" r="3.5"/><circle cx="142" cy="28" r="3.5"/><circle cx="148" cy="95" r="3.5"/><circle cx="168" cy="46" r="3.5"/><circle cx="166" cy="112" r="3.5"/><circle cx="185" cy="119" r="3.5"/><circle cx="150" cy="175" r="3.5"/>
+</g>
+</svg></div><strong>Camera preview</strong><span>Start the camera when you’re ready.<br/>Frame your hands and upper body.</span></div>
+              <div class="camera-overlay-top"><span class="rec-tag" id="rec-tag"><i></i> REC</span><span class="track-tag"><i>⌖</i> HAND TRACKING</span></div>
+              <div class="camera-overlay-bottom"><span id="camera-hint">Good lighting helps the model track hand landmarks.</span><span class="frame-count" id="frame-count">0 / 30</span></div>
+            </div>
+            <div class="camera-controls"><button class="button button-dark" id="camera-start" type="button"><span>●</span> Start recording</button><button class="button button-light" id="camera-stop" type="button" disabled>Stop &amp; predict</button><span class="camera-shortcut">Each recording is analyzed as one sign</span></div>
+          </div>
+          <div class="translation-column">
+            <div class="translation-card">
+              <div class="translation-head"><div><div class="eyebrow">CAPTURED SIGN</div><h2>Recognized words</h2></div><div class="translation-actions"><button class="icon-button" id="speak-live-sign" type="button" title="Speak the latest sign" aria-label="Speak the latest sign" disabled>🔊</button><button class="icon-button" id="clear-live" type="button" title="Clear recognized text" aria-label="Clear recognized text">↺</button></div></div>
+              <div class="recognized-text" id="live-words" aria-live="polite"><span class="empty-word">Your signs will appear here</span></div>
+              <div class="sentence-actions"><button class="button button-light" id="undo-word" type="button" disabled>↶ Undo</button><button class="button button-light" id="speak-sentence" type="button" disabled>🔊 Speak full sentence</button></div>
+              <div class="confidence-block"><div class="confidence-label"><span>Latest confidence</span><strong id="live-confidence">—</strong></div><div class="confidence-track"><span id="confidence-bar"></span></div></div>
+              <div class="latest-prediction"><span class="latest-icon">✳</span><span><small>CURRENT SIGN</small><strong id="live-prediction">Waiting for camera</strong></span><span class="prediction-confidence" id="live-prediction-confidence"></span></div>
+              <div class="manual-row"><input id="manual-word" type="text" placeholder="Correct the latest word" aria-label="Correct latest recognized word"/><button id="correct-word" class="button button-light">Correct</button></div>
+            </div>
+            <div class="how-card"><span class="how-number">01</span><div><strong>Sign at a natural pace</strong><p>Keep both hands and your shoulders in frame.</p></div><span class="how-arrow">↗</span></div>
+            <div class="how-card"><span class="how-number">02</span><div><strong>Stop to translate</strong><p>Each clear recording adds one confident word to your sentence.</p></div><span class="how-arrow">↗</span></div>
+            <p class="model-note">This demo recognizes isolated signs as English words. It does not translate continuous ISL grammar.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-upload">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> CLIP ANALYSIS</div><h1>Translate a sign video.</h1><p class="subheading">Upload a short clip and get the most likely sign label.</p></div><div class="step-pill"><span>01</span> UPLOAD <b>→</b> <span>02</span> PREDICT <b>→</b> <span>03</span> REVIEW</div></div>
+        <div class="upload-layout">
+          <div class="upload-card">
+            <div class="upload-card-heading"><span class="upload-icon">↥</span><div><h2>Choose a video</h2><p>MP4, MOV, M4V, WebM, AVI or MKV · up to 120 MB</p></div></div>
+            <label class="drop-zone" id="drop-zone" for="video-file"><input id="video-file" type="file" accept="video/*,.mkv"/><span class="upload-cloud">↥</span><strong>Drop your clip here</strong><span>or <u>browse files</u></span><small>For best results, use one clear sign in a short clip.</small></label>
+            <div class="upload-preview hidden" id="upload-preview"><video id="uploaded-video" controls playsinline></video><div><strong id="uploaded-name"></strong><span id="uploaded-size"></span><button class="text-button" id="remove-upload">Remove video</button></div></div>
+            <button class="button button-dark button-wide" id="translate-video" disabled><span>✳</span> Translate video</button>
+            <div class="inline-status" id="upload-status"></div>
+            <div class="upload-enroll hidden" id="upload-enroll">
+              <div class="eyebrow">ADD THIS CLIP TO CUSTOM RECOGNITION</div>
+              <p>Confirm the sign name. The video and landmarks are saved automatically to My Signs on this computer.</p>
+              <label class="field-label" for="upload-sign-name">SIGN NAME</label><input class="text-input" id="upload-sign-name" placeholder="Correct or enter the sign name" maxlength="80"/>
+              <button class="button button-light button-wide" id="save-upload-sign" type="button">＋ Save this sign for future recognition</button>
+              <div class="inline-status" id="upload-enroll-status"></div>
+            </div>
+            <div class="privacy-note"><span>⌑</span><span>Your video is processed locally and is not sent to a cloud service.</span></div>
+          </div>
+          <div class="upload-result-card" id="upload-result-card">
+            <div class="result-empty" id="result-empty"><div class="result-spark">✳</div><strong>Your translation will land here.</strong><span>We’ll show the predicted word, confidence, and other likely matches.</span></div>
+            <div class="result-content hidden" id="result-content"><div class="eyebrow" id="prediction-source">PREDICTION</div><div class="result-word-row"><div class="result-word" id="result-word">—</div><button class="button button-light" id="speak-upload-result" type="button" disabled>🔊 Speak sign</button></div><div class="result-confidence"><span id="result-confidence">0%</span> confidence</div><div class="result-divider"></div><div class="eyebrow">OTHER POSSIBLE SIGNS</div><div class="alternates" id="alternates"></div><div class="result-foot" id="result-foot">Predicted by the sign recognition model.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="page-heading library-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR LEARNING DECK</div><h1>Explore the sign library.</h1><p class="subheading">Browse all 50 sign classes and watch a dataset example.</p></div><div class="library-count"><strong id="library-count">50</strong><span>signs to explore</span></div></div>
+        <div class="library-toolbar"><label class="search-box"><span>⌕</span><input id="sign-search" type="search" placeholder="Search signs or categories…"/><kbd>/</kbd></label><div class="category-filter"><span>FILTER</span><select id="category-filter"><option value="all">All categories</option></select></div><span class="library-showing" id="library-showing">Loading signs…</span></div>
+        <div class="sign-grid" id="sign-grid"></div>
+        <div class="library-disclaimer"><span>✳</span> Examples are drawn from this project’s dataset. Use them as a visual reference, not as a substitute for instruction from fluent ISL signers.</div>
+      </section>
+
+      <section class="view" id="view-personal">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL COLLECTION</div><h1>Keep your own signs.</h1><p class="subheading">Save a named sign and video example on this computer.</p></div><div class="private-stamp"><span>⌑</span> MY SIGNS · LOCAL</div></div>
+        <div class="personal-layout">
+          <form class="personal-form" id="personal-form">
+            <div class="form-heading"><span class="form-number">A</span><div><h2>Add a sign example</h2><p>Give it a name and attach a clear video clip. Storage and file names are automatic.</p></div></div>
+            <label class="field-label" for="personal-name">SIGN NAME</label><input class="text-input" id="personal-name" name="name" placeholder="e.g. My name sign" required maxlength="80"/>
+            <label class="field-label" for="personal-notes">NOTES <span>OPTIONAL</span></label><textarea class="text-input notes-input" id="personal-notes" name="notes" placeholder="Add a reminder, context, or who taught you…" maxlength="500"></textarea>
+            <label class="field-label" for="personal-file">VIDEO EXAMPLE</label><label class="personal-file" for="personal-file"><input id="personal-file" name="file" type="file" accept="video/*,.mkv" required/><span class="file-icon">↥</span><span id="personal-file-name">Choose a video to attach</span><small>Up to 120 MB</small></label>
+            <button class="button button-dark button-wide" id="save-personal" type="submit"><span>＋</span> Save to My signs</button>
+            <div class="inline-status" id="personal-status"></div>
+            <div class="local-storage-note"><span>⌑</span><div><strong>Enrolled for custom recognition</strong><p>The video and landmarks go into <code>dataset/user_signs/My Signs/</code>. Future clips are matched to its sign name. Add a few varied clips with the same sign name for better recognition; this does not retrain the 50-sign checkpoint.</p></div></div>
+          </form>
+          <div class="personal-list-panel"><div class="personal-list-head"><div><div class="eyebrow">YOUR COLLECTION</div><h2>Saved examples <span id="personal-count">0</span></h2></div><span class="collection-icon">▤</span></div><div class="personal-list" id="personal-list"><div class="personal-empty"><span>＋</span><strong>Your sign collection starts here.</strong><p>Save a video example to keep your own signs close by.</p></div></div></div>
+        </div>
+      </section>
+
+      <footer class="app-footer"><span>ISOLATED SIGN RECOGNITION · ISL TRANSLATOR</span><span>BUILT FOR LEARNING, ONE SIGN AT A TIME <b>✳</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
